@@ -1,4 +1,4 @@
-import { Loader2, Shield, Trash2, UserPlus, User as UserIcon } from "lucide-react";
+import { Loader2, Shield, Trash2, User as UserIcon, UserPlus } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
 import { useAuth } from "../contexts/AuthContext";
 import { ApiError } from "../services/api";
@@ -59,19 +59,24 @@ export function UsersPanel() {
     }
   };
 
+  const inputBase =
+    "h-11 w-full rounded-2xl border border-slate-200 bg-surface-canvas/70 px-3.5 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-500/15 dark:border-slate-700/80 dark:bg-surface-dark-canvas/80 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-sky-400 dark:focus:bg-surface-dark-subtle dark:focus:ring-sky-400/15";
+
   return (
     <div className="space-y-6">
       <form
         onSubmit={handleCreate}
-        className="space-y-3 rounded-2xl border border-slate-800 bg-slate-900/70 p-4 sm:p-5"
+        className="space-y-4 rounded-3xl border border-slate-200/80 bg-white p-5 shadow-soft dark:border-slate-800 dark:bg-surface-dark-card dark:shadow-none"
       >
-        <div className="flex items-center gap-2 text-sm font-semibold text-white">
-          <UserPlus className="h-4 w-4 text-brand-500" />
+        <div className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
+          <div className="flex h-7 w-7 items-center justify-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-sky-400">
+            <UserPlus className="h-4 w-4" />
+          </div>
           <span>Adicionar Usuário</span>
         </div>
 
         {error && (
-          <div className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-sm text-rose-200">
+          <div className="rounded-2xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm font-medium text-rose-700 dark:border-rose-500/35 dark:bg-rose-500/15 dark:text-rose-200">
             {error}
           </div>
         )}
@@ -85,7 +90,7 @@ export function UsersPanel() {
             value={username}
             onChange={(e) => setUsername(e.target.value)}
             placeholder="Nome de usuário"
-            className="h-11 rounded-xl border border-slate-800 bg-slate-950 px-3.5 text-sm text-white placeholder:text-slate-500 focus:border-brand-500 focus:outline-none"
+            className={inputBase}
           />
           <input
             type="password"
@@ -95,12 +100,13 @@ export function UsersPanel() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="Senha (mín. 6 caracteres)"
-            className="h-11 rounded-xl border border-slate-800 bg-slate-950 px-3.5 text-sm text-white placeholder:text-slate-500 focus:border-brand-500 focus:outline-none"
+            className={inputBase}
           />
           <select
             value={role}
+            aria-label="Perfil de acesso"
             onChange={(e) => setRole(e.target.value as UserRole)}
-            className="h-11 rounded-xl border border-slate-800 bg-slate-950 px-3 text-sm text-white focus:border-brand-500 focus:outline-none"
+            className={`${inputBase} py-0`}
           >
             <option value="user">user (Visualização)</option>
             <option value="admin">admin (Administrador)</option>
@@ -111,7 +117,7 @@ export function UsersPanel() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-500 disabled:opacity-60 sm:w-auto"
+            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-2xl bg-brand-600 px-5 text-sm font-semibold text-white shadow-sm shadow-brand-600/20 transition hover:bg-brand-700 active:scale-[0.98] disabled:opacity-60 dark:bg-brand-500 dark:hover:bg-brand-400 sm:w-auto"
           >
             {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
             Criar conta
@@ -119,36 +125,56 @@ export function UsersPanel() {
         </div>
       </form>
 
-      <div className="space-y-2.5">
-        <h3 className="text-sm font-semibold text-slate-300">Contas cadastradas</h3>
+      <div className="space-y-3">
+        <h3 className="px-1 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          Contas cadastradas ({users.length})
+        </h3>
 
         {isLoading ? (
-          <div className="flex justify-center py-8">
-            <Loader2 className="h-6 w-6 animate-spin text-brand-500" />
+          <div className="flex justify-center py-10">
+            <Loader2 className="h-6 w-6 animate-spin text-brand-600 dark:text-sky-400" />
           </div>
         ) : (
-          <div className="divide-y divide-slate-800/80 overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/60">
+          <div className="divide-y divide-slate-100 overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-soft dark:divide-slate-800/80 dark:border-slate-800 dark:bg-surface-dark-card dark:shadow-none">
             {users.map((item) => {
               const isSelf = item.id === currentUser?.id;
               return (
                 <div
                   key={item.id}
-                  className="flex items-center justify-between gap-3 px-4 py-3.5"
+                  className="flex items-center justify-between gap-3 px-4 py-3.5 transition hover:bg-brand-50/30 dark:hover:bg-surface-dark-elevated/50 sm:px-5"
                 >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-800 text-slate-300">
+                  <div className="flex min-w-0 items-center gap-3">
+                    <div
+                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl ${
+                        item.role === "admin"
+                          ? "bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-sky-400"
+                          : "bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400"
+                      }`}
+                    >
                       {item.role === "admin" ? (
-                        <Shield className="h-4 w-4 text-brand-500" />
+                        <Shield className="h-4 w-4" />
                       ) : (
                         <UserIcon className="h-4 w-4" />
                       )}
                     </div>
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold text-white">
+                      <p className="truncate text-sm font-bold text-slate-900 dark:text-white">
                         {item.username}{" "}
-                        {isSelf && <span className="text-xs text-slate-400">(você)</span>}
+                        {isSelf && (
+                          <span className="text-xs font-medium text-brand-600 dark:text-sky-400">
+                            (você)
+                          </span>
+                        )}
                       </p>
-                      <p className="text-xs text-slate-400 uppercase tracking-wider">{item.role}</p>
+                      <span
+                        className={`mt-0.5 inline-flex rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
+                          item.role === "admin"
+                            ? "bg-brand-50 text-brand-700 dark:bg-brand-500/20 dark:text-sky-300"
+                            : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400"
+                        }`}
+                      >
+                        {item.role}
+                      </span>
                     </div>
                   </div>
 
@@ -157,7 +183,7 @@ export function UsersPanel() {
                     disabled={isSelf}
                     onClick={() => handleDelete(item)}
                     title={isSelf ? "Você não pode remover sua própria conta" : "Remover usuário"}
-                    className="inline-flex h-9 items-center gap-1.5 rounded-xl px-3 text-xs font-medium text-rose-300 transition hover:bg-rose-500/10 disabled:cursor-not-allowed disabled:opacity-30"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-xl px-3 text-xs font-semibold text-rose-500 transition hover:bg-rose-50 hover:text-rose-600 disabled:cursor-not-allowed disabled:opacity-30 dark:text-rose-400 dark:hover:bg-rose-500/15 dark:hover:text-rose-300"
                   >
                     <Trash2 className="h-4 w-4" />
                     <span className="hidden sm:inline">Remover</span>

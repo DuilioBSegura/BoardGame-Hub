@@ -69,7 +69,10 @@ export const COMPLEXITY_LABELS: Record<ComplexityLevel, string> = {
 };
 
 export const COMPLEXITY_BADGE_STYLES: Record<ComplexityLevel, string> = {
-  light: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
-  medium: "bg-amber-500/15 text-amber-300 border-amber-500/30",
-  heavy: "bg-rose-500/15 text-rose-300 border-rose-500/30",
+  light:
+    "bg-sky-50 text-sky-700 border-sky-200/80 dark:bg-sky-500/15 dark:text-sky-300 dark:border-sky-400/30",
+  medium:
+    "bg-brand-50 text-brand-700 border-brand-200/80 dark:bg-brand-500/20 dark:text-brand-300 dark:border-brand-400/30",
+  heavy:
+    "bg-indigo-50 text-indigo-800 border-indigo-200/80 dark:bg-indigo-500/20 dark:text-indigo-300 dark:border-indigo-400/30",
 };

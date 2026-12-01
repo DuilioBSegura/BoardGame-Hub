@@ -3,10 +3,31 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#0f172a" />
+    <meta name="theme-color" content="#f5f8fc" />
     <title>BoardGameHub — Catálogo de Jogos</title>
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("boardgamehub-theme");
+          var prefersDark =
+            window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var theme = stored === "dark" || stored === "light" ? stored : prefersDark ? "dark" : "light";
+          if (theme === "dark") {
+            document.documentElement.classList.add("dark");
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute("content", "#081020");
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
   </head>
-  <body class="bg-slate-950 text-slate-100 antialiased selection:bg-brand-500/30 selection:text-brand-100">
+  <body class="bg-surface-canvas text-slate-900 antialiased transition-colors duration-200 selection:bg-brand-100 selection:text-brand-800 dark:bg-surface-dark-canvas dark:text-slate-100 dark:selection:bg-brand-500/30 dark:selection:text-brand-100">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

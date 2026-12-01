@@ -19,10 +19,12 @@ export function GameCover({ src, title, className = "" }: GameCoverProps) {
   if (!src || hasError) {
     return (
       <div
-        className={`flex flex-col items-center justify-center bg-gradient-to-br from-slate-800 via-slate-900 to-slate-950 text-slate-400 select-none ${className}`}
+        className={`flex flex-col items-center justify-center bg-gradient-to-br from-brand-50 via-sky-50 to-slate-100 text-brand-400 select-none dark:from-surface-dark-elevated dark:via-surface-dark-card dark:to-surface-dark-canvas dark:text-sky-400 ${className}`}
       >
-        <Dices className="h-9 w-9 text-brand-500/70 mb-1.5" />
-        <span className="text-xs font-semibold uppercase tracking-widest text-slate-500">
+        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/80 text-brand-500 shadow-soft ring-1 ring-brand-100 dark:bg-brand-500/15 dark:text-sky-400 dark:ring-brand-400/20">
+          <Dices className="h-6 w-6" />
+        </div>
+        <span className="mt-2 text-[11px] font-bold uppercase tracking-widest text-brand-400/90 dark:text-sky-300/70">
           {initial}
         </span>
       </div>
